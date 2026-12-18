@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f8">
+<title>A Little World for Loriane ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+:root{
+ --pink:#f6bfd8;--rose:#e99fc5;--lav:#d8c5f2;--blue:#c6e8fa;
+ --cream:#fff9fc;--ink:#765477;--mauve:#b878a4;--green:#c8e8c8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);
+ font-family:"Pixelify Sans",monospace;background:linear-gradient(180deg,#fff0f7 0%,#f9eafa 48%,#eaf7ff 100%)}
+button{font:inherit;cursor:pointer}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.music{
+ position:fixed;right:15px;top:14px;z-index:20;border:2px solid #e8c4df;
+ background:#fffafcdd;color:#9a6c9b;border-radius:999px;padding:9px 14px;
+ font-weight:800;box-shadow:0 4px 0 #ead5e8
+}
+.music:active,.button:active{transform:translateY(3px);box-shadow:none}
+section{min-height:100svh;padding:82px 18px 55px;display:grid;place-items:center;position:relative}
+.wrap{width:min(760px,100%);text-align:center}
+.pixel{font-family:"Press Start 2P",monospace;line-height:1.9}
+.eyebrow{font:9px/2 "Press Start 2P";letter-spacing:.5px;color:#b47aa8}
+h1,h2{color:#ad76a5;margin:9px 0 15px}
+h1{font-size:clamp(16px,4vw,25px)}
+h2{font-size:clamp(13px,3vw,19px)}
+p{line-height:1.75;font-family:"Pixelify Sans",monospace}
+.lead{font-size:1.14rem;max-width:560px;margin:12px auto 22px}
+.button{
+ border:0;border-radius:14px;padding:14px 22px;color:white;font-weight:800;
+ background:linear-gradient(135deg,#e69ac0,#b5a0e5);box-shadow:0 5px 0 #a782bd;
+ transition:transform .15s,filter .15s
+}
+.button:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.stage{width:min(620px,100%);height:340px;margin:20px auto 22px;position:relative;border:5px solid #fff;border-radius:23px;overflow:hidden;box-shadow:0 8px 0 #e8d5ec,0 15px 35px #c99ec655;background:linear-gradient(180deg,#80c9f2 0%,#a8dcf4 32%,#d5eff8 61%,#c8e8c7 62%,#9bce9e 100%)}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff 5px 6px)}
+.sun{position:absolute;right:12%;top:12%;width:42px;height:42px;border-radius:50%;background:#fff0b3;box-shadow:0 0 0 7px #fff0b355,0 0 28px 12px #fff0a855}
+.cloud{position:absolute;height:18px;width:65px;background:#fffdfb;top:22%;left:12%;border-radius:5px;box-shadow:16px -12px 0 -1px #fffdfb,34px 0 0 -2px #fffdfb,10px 6px 0 -2px #e5f4fb;animation:drift 17s linear infinite;filter:drop-shadow(0 4px 0 #a8d5eb)}
+.cloud:after{content:"";position:absolute;left:23px;top:-17px;width:23px;height:20px;background:#fffdfb;box-shadow:0 4px 0 #e7f4fa}
+.cloud.two{top:38%;left:68%;transform:scale(.72);animation-duration:23s;animation-direction:reverse}
+.cloud.three{top:13%;left:43%;transform:scale(.43);animation-duration:28s}
+@keyframes drift{from{translate:-40px 0}to{translate:85px 0}}
+.hill{position:absolute;bottom:19%;width:250px;height:94px;border-radius:55% 55% 0 0;background:linear-gradient(180deg,#b8dfa9,#8fc88e)}
+.hill.left{left:-65px}.hill.right{right:-65px;background:linear-gradient(180deg,#c9e8b2,#91c98e)}
+.hill.far{bottom:26%;width:210px;height:66px;background:linear-gradient(#b7e1b0,#a1d49e);opacity:.9}
+.hill.far.left{left:23%}.hill.far.right{right:20%}
+.grass{position:absolute;bottom:0;height:29%;width:100%;background:linear-gradient(180deg,#a9d79b 0%,#7fbd82 48%,#6eaa78 100%);z-index:1}
+.grass:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 12% 35%,#c8e9a8 0 3px,transparent 4px),radial-gradient(ellipse at 31% 72%,#d7edb1 0 2px,transparent 3px),radial-gradient(ellipse at 72% 40%,#c7e8a6 0 3px,transparent 4px),radial-gradient(ellipse at 88% 75%,#d7edb1 0 2px,transparent 3px)}
+.flower{position:absolute;bottom:15%;width:8px;height:8px;border-radius:2px;background:#f8b6d2;z-index:3;box-shadow:0 -9px 0 1px #f8b6d2,8px -5px 0 1px #f8b6d2,9px 4px 0 1px #f8b6d2,0 10px 0 1px #f8b6d2,-8px 5px 0 1px #f8b6d2,-8px -5px 0 1px #f8b6d2,0 0 0 3px #ffe9a9,0 0 0 5px #fff8e5}
+.flower:after{content:"";position:absolute;left:3px;top:16px;width:3px;height:35px;background:#659e70;box-shadow:-7px 14px 0 -1px #8ac18a,7px 22px 0 -1px #8ac18a}
+.flower:before{content:"";position:absolute;left:-9px;top:24px;width:12px;height:6px;background:#9bd09a;border-radius:100% 0 100% 0;transform:rotate(25deg)}
+.f1{left:10%;transform:scale(1.05)}.f2{left:25%;transform:scale(.72);filter:hue-rotate(35deg)}.f3{right:12%;transform:scale(1.1);filter:hue-rotate(35deg)}.f4{right:29%;transform:scale(.8)}
+.dew{position:absolute;width:5px;height:5px;background:#e9fbff;border-radius:50%;z-index:4;box-shadow:0 0 5px 2px #e9fbff99;animation:dew 2.8s ease-in-out infinite alternate}
+.dew.d1{left:17%;bottom:22%}.dew.d2{right:20%;bottom:26%;animation-delay:1s}.dew.d3{left:39%;bottom:18%;animation-delay:.5s}
+@keyframes dew{to{transform:translateY(-5px);opacity:.45}}
+.butterfly{position:absolute;z-index:4;width:17px;height:10px;left:22%;top:47%;animation:butterfly 5s ease-in-out infinite}
+.butterfly:before,.butterfly:after{content:"";position:absolute;width:8px;height:8px;background:#f5b9d7;border:1px solid #fff3fa}
+.butterfly:before{left:0;top:0;border-radius:8px 8px 2px 8px;transform-origin:right bottom;animation:flap .28s infinite alternate}
+.butterfly:after{right:0;top:0;border-radius:8px 8px 8px 2px;transform-origin:left bottom;animation:flap .28s infinite alternate-reverse}
+@keyframes flap{to{transform:scaleY(.35)}}
+@keyframes butterfly{0%,100%{translate:0 0}50%{translate:55px -24px}}
+.character{
+ position:absolute;width:164px;height:230px;left:50%;bottom:5%;transform:translateX(-50%);
+ image-rendering:pixelated;clip-path:ellipse(46% 48% at 50% 50%);animation:bob 2s ease-in-out infinite;
+ filter:drop-shadow(0 5px 0 #9d7397);cursor:pointer;z-index:5;touch-action:manipulation
+}
+.character.jump{animation:jump .72s cubic-bezier(.2,.8,.25,1)}
+.character.walk{animation:walk .48s steps(2,end) infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes jump{0%,100%{translate:0 0}28%{translate:0 -59px}55%{translate:0 -49px}78%{translate:0 -8px}}
+@keyframes walk{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.sprite{width:100%;height:100%;image-rendering:pixelated;overflow:visible}
+.hint{font-size:1rem;color:#a98cad;margin-top:8px;font-family:"Pixelify Sans",monospace}
+.sparkle{position:fixed;z-index:10;pointer-events:none;color:#d69abb;animation:float 3.5s linear forwards}
+@keyframes float{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) scale(1.15);opacity:0}}
+.card{
+ max-width:590px;margin:20px auto 0;background:#fffafd;border:3px solid #efd8eb;
+ border-radius:20px;padding:clamp(20px,5vw,34px);box-shadow:0 8px 0 #ead8ed;text-align:left
+}
+.card h2{text-align:center}
+.card p{font-size:1rem;color:#806b83;margin:13px 0}
+.signature{text-align:right!important;color:#ae76a2!important;font-weight:800}
+.envelope-area{margin:25px auto 0}
+.envelope{
+ width:180px;height:126px;border:3px solid #bd8bb5;border-radius:9px;
+ background:linear-gradient(145deg,#f7c8dc 0 50%,#edb5d0 50%);
+ box-shadow:0 7px 0 #d7afd1;position:relative;font-size:0;transition:.2s
+}
+.envelope:before{content:"";position:absolute;inset:0;background:#fbe1eb;clip-path:polygon(0 0,50% 57%,100% 0);
+ border-bottom:3px solid #bd8bb5}
+.envelope:after{content:"♡";position:absolute;left:calc(50% - 16px);top:48px;font-size:29px;color:#b878a4}
+.envelope:hover{transform:translateY(-4px) rotate(-2deg)}
+.hidden-letter{display:none;animation:reveal .55s ease both}
+.hidden-letter.show{display:block}
+@keyframes reveal{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.bottom-art{margin:20px auto 8px;width:min(430px,90%);height:150px;position:relative}
+.bottom-art:before{content:"";position:absolute;inset:42px 0 0;border-radius:50% 50% 10px 10px;background:linear-gradient(#dff1d5,#c6e6c4)}
+.bottom-art canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+footer{text-align:center;padding:20px;color:#a98cad;font-size:.85rem}
+@media(max-width:480px){.stage{height:330px}.character{bottom:4%;width:150px;height:210px}.lead{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<button class="music" id="music" type="button">♫ Music: Off</button>
+
+<section id="home">
+ <div class="wrap">
+  <div class="eyebrow">A TINY SURPRISE FOR</div>
+  <h1 class="pixel">LORIANE ♡</h1>
+  <p class="lead">A little world made just for you, filled with flowers, happy thoughts and a few words from me.</p>
+  <div class="stage" id="stage" aria-label="A pastel pixel garden with a little character">
+   <div class="sun"></div><div class="cloud"></div><div class="cloud two"></div><div class="cloud three"></div>
+   <div class="hill far left"></div><div class="hill far right"></div><div class="hill left"></div><div class="hill right"></div><div class="grass"></div>
+   <div class="dew d1"></div><div class="dew d2"></div><div class="dew d3"></div><div class="butterfly"></div>
+   <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div>
+   <div class="character" id="character">
+    <canvas class="sprite" id="sprite" width="80" height="112"></canvas>
+   </div>
+  </div>
+  <p class="hint">Tap Loriane to make her jump — press and hold to watch her stroll! ♡</p>
+  <button class="button" id="start">Open your surprise ♡</button>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap">
+  <div class="eyebrow">A LITTLE NOTE FOR YOU</div>
+  <h2 class="pixel">SEALED WITH LOVE ♡</h2>
+  <p class="lead">A little note to celebrate this lovely new chapter.</p>
+  <div class="envelope-area">
+   <button class="envelope" id="openLetter" aria-label="Open the letter" aria-expanded="false"></button>
+   <p class="hint">Tap to open your little letter ♡</p>
+  </div>
+  <article class="card hidden-letter" id="letterText">
+   <h2>A Little World Made Just for You ♡</h2>
+   <p>Dear Loriane,</p>
+   <p>I'm so happy for you. You deserve all these beautiful things that are coming your way, and I hope you know how much you should be proud of yourself.</p>
+   <p>I hope this new chapter brings you happiness, beautiful memories, wonderful surprises, and countless little moments that make you smile.</p>
+   <p>May you find joy in everything you're about to discover, meet amazing people, and experience things you've always wished for.</p>
+   <p>May this new chapter be kind to you, full of exciting beginnings, and even more beautiful than you imagined.</p>
+   <p class="signature">With lots of love,<br>Mina 🩷</p>
+  </article>
+ </div>
+</section>
+
+
+<div class="bottom-art" aria-hidden="true"><canvas id="flowerArt" width="430" height="150"></canvas></div><footer class="pixel" style="font-size:8px">MADE WITH LOVE BY MINA ♡</footer>
+
+<script>
+// Loriane's full-body pixel sprite: long hair, glasses, outfit, arms, legs and shoes.
+const cv=document.getElementById('sprite'),c=cv.getContext('2d');
+const px=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+let walkFrame=0,hairPhase=0,blinkUntil=0;
+function drawGirl(){
+ c.clearRect(0,0,80,112);
+ c.save(); c.beginPath(); c.ellipse(40,56,37,53,0,0,Math.PI*2); c.clip();
+ const hair='#4a2d32',mid='#70454a',shine='#a36a70',skin='#ffddcf',blush='#f1b8ad';
+ // Long back hair and layered locks.
+ px(15,5,50,43,hair);px(10,18,9,48,hair);px(61,17,9,49,hair);
+ px(9,54,10,28,hair);px(62,54,10,30,hair);px(14,72,9,17,mid);px(59,72,9,17,mid);
+ px(12,36,5,27,mid);px(64,35,4,29,mid);
+ px(21,9,10,3,shine);px(37,7,13,3,shine);px(53,14,6,3,shine);
+ px(14,28,3,18,mid);px(17,51,3,17,shine);px(63,49,3,18,shine);
+ // Face, ears and neck.
+ px(22,19,36,38,skin);px(18,29,5,12,skin);px(57,29,5,12,skin);px(36,54,9,10,skin);
+ // Separate fringe locks.
+ px(17,12,47,13,hair);px(20,20,9,12,hair);px(31,18,9,15,hair);px(43,19,9,13,hair);px(53,20,7,10,hair);
+ px(23,14,7,3,shine);px(39,13,8,3,shine);px(52,17,5,2,mid);
+ // Eyes and blink.
+ if(performance.now()<blinkUntil){px(27,35,8,2,'#50353b');px(46,35,8,2,'#50353b')}
+ else{px(27,32,8,9,'#50353b');px(46,32,8,9,'#50353b');px(28,32,3,3,'#fff8ee');px(47,32,3,3,'#fff8ee');px(30,38,3,2,'#9c6670');px(49,38,3,2,'#9c6670')}
+ // Round golden glasses.
+ px(23,30,14,2,'#a8794d');px(23,30,2,14,'#a8794d');px(35,30,2,14,'#a8794d');px(25,42,10,2,'#a8794d');
+ px(44,30,14,2,'#a8794d');px(44,30,2,14,'#a8794d');px(56,30,2,14,'#a8794d');px(46,42,10,2,'#a8794d');px(37,33,7,2,'#a8794d');
+ // Cheeks, nose and smile.
+ px(24,44,6,2,'#f3a4ad');px(52,44,5,2,'#f3a4ad');px(39,43,2,2,'#d58f85');px(37,48,8,2,'#b96e7c');px(40,50,4,1,'#b96e7c');
+ // Pink hair bow.
+ px(58,22,5,4,'#e99fc5');px(64,19,5,5,'#e99fc5');px(64,25,5,5,'#e99fc5');px(62,23,3,3,'#ffe9aa');
+ // Plum top, collar and golden sun motif.
+ px(29,61,23,4,'#f4d5e5');px(26,64,29,20,'#29283b');px(21,67,7,17,'#29283b');px(54,67,7,17,'#29283b');
+ px(37,66,8,2,'#e6b16c');px(40,63,2,12,'#e6b16c');px(35,70,12,2,'#e6b16c');px(38,75,6,2,'#e6b16c');
+ // Arms and hands.
+ px(20,68,6,15,skin);px(57,68,6,15,skin);px(19,80,7,5,blush);px(57,80,7,5,blush);
+ // High-waisted black trousers with two clearly separated full-length legs.
+ px(27,82,27,5,'#171824');px(25,86,14,16,'#20212d');px(42,86,14,16,'#20212d');
+ px(29,88,3,11,'#383846');px(46,88,3,11,'#383846');
+ // Alternating trouser cuffs give the walking animation visible leg movement.
+ if(walkFrame%2===0){px(27,99,12,5,'#20212d');px(44,99,12,5,'#20212d');px(26,103,13,5,'#fffdfb');px(43,103,13,5,'#fffdfb')}
+ else{px(25,99,12,5,'#20212d');px(47,98,11,6,'#20212d');px(24,103,13,5,'#fffdfb');px(46,102,13,5,'#fffdfb')}
+ // White sneakers with pale pink highlights and small soles.
+ px(27,106,10,2,'#e7dce8');px(44,105,10,2,'#e7dce8');px(29,103,6,2,'#fff');px(46,102,6,2,'#fff');
+ // Animated loose side strands.
+ const sway=Math.round(Math.sin(hairPhase)*2);
+ px(11+sway,61,3,16,shine);px(66-sway,61,3,17,shine);px(13+sway,78,3,8,mid);px(64-sway,79,3,8,mid);
+}
+function animateSprite(){hairPhase+=.08;drawGirl();requestAnimationFrame(animateSprite)}
+animateSprite();
+const chara=document.getElementById('character');let walkTimer=null;
+chara.addEventListener('click',()=>{
+ chara.classList.remove('jump','walk');void chara.offsetWidth;chara.classList.add('jump');
+ walkFrame++;blinkUntil=performance.now()+180;setTimeout(()=>chara.classList.remove('jump'),740);
+});
+chara.addEventListener('pointerdown',()=>{
+ walkTimer=setTimeout(()=>{
+  chara.classList.remove('jump');chara.classList.add('walk');let pos=50,dir=1,steps=0;
+  const stroll=setInterval(()=>{pos+=dir*1.2;if(pos>68||pos<32)dir*=-1;chara.style.left=pos+'%';walkFrame++;steps++;
+   if(steps>70){clearInterval(stroll);chara.classList.remove('walk');chara.style.left='50%'}},55);
+ },650);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>chara.addEventListener(ev,()=>clearTimeout(walkTimer)));
+
+// Pixel flower patch with layered petals, leaves and glints.
+const flowerCanvas=document.getElementById('flowerArt'),fc=flowerCanvas.getContext('2d');
+function flower(x,y,color,scale=1){const b=(a,d,w,h,col)=>{fc.fillStyle=col;fc.fillRect(x+a*scale,y+d*scale,w*scale,h*scale)};
+ b(8,12,2,29,'#659f70');b(1,25,8,3,'#83bd82');b(9,31,9,3,'#83bd82');
+ [[8,0],[2,3],[14,3],[0,9],[16,9],[3,15],[13,15]].forEach(([a,d])=>b(a,d,6,6,color));
+ b(7,7,8,8,'#ffe7a1');b(9,9,4,4,'#e9b86d');b(4,3,3,2,'#fff8f7');b(17,8,2,3,'#fff8f7');
+ b(3,27,3,2,'#c8e6aa');b(14,34,3,2,'#c8e6aa')}
+fc.clearRect(0,0,430,150);flower(42,54,'#f5aeca',2);flower(145,34,'#c5b4ee',2.1);
+flower(266,51,'#f5aeca',2.2);flower(355,34,'#f4c1dc',2);flower(104,83,'#d9b8ef',1.1);flower(313,84,'#c7b4ee',1.2);
+// Ambient drifting clouds, soft stars and floating flower pixels.
+const sky=document.getElementById('sky'),ctx=sky.getContext('2d');let W,H,particles=[],tick=0;
+function size(){W=sky.width=innerWidth;H=sky.height=innerHeight;particles=Array.from({length:32},()=>({x:Math.random()*W,y:Math.random()*H,s:2+Math.random()*3,v:.12+Math.random()*.28,p:Math.random()*7}))}
+addEventListener('resize',size);size();
+function animate(){
+ tick++;ctx.clearRect(0,0,W,H);
+ particles.forEach(a=>{a.y-=a.v;if(a.y<-10){a.y=H+10;a.x=Math.random()*W}
+ let tw=.45+.45*Math.sin(tick*.025+a.p);ctx.globalAlpha=tw;ctx.fillStyle=['#fff','#f4b9d2','#d5c2f0'][Math.floor(a.p)%3];
+ ctx.fillRect(a.x,a.y,a.s,a.s);ctx.globalAlpha=1});
+ requestAnimationFrame(animate)
+}animate();
+function sparkle(){const el=document.createElement('span');el.className='sparkle';el.textContent=['✦','✿','♡'][Math.floor(Math.random()*3)];
+ el.style.left=Math.random()*100+'vw';el.style.bottom='-20px';el.style.fontSize=(13+Math.random()*13)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),3600)}
+setInterval(sparkle,1250);
+
+document.getElementById('start').addEventListener('click',()=>document.getElementById('letter').scrollIntoView({behavior:'smooth'}));
+document.getElementById('openLetter').addEventListener('click',function(){
+ const letter=document.getElementById('letterText');const opened=letter.classList.toggle('show');
+ this.setAttribute('aria-expanded',String(opened));
+ this.setAttribute('aria-label',opened?'Close the letter':'Open the letter');
+ if(opened)letter.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+// A cheerful, gentle original chiptune loop: warm plucks, soft bass and tiny percussive ticks.
+let audio=null,timer=null,step=0,master=null;
+const notes=[659.25,783.99,987.77,783.99,698.46,880,1046.5,880,
+             587.33,698.46,880,698.46,659.25,783.99,987.77,783.99];
+function tone(freq,duration,when,volume,type='triangle'){
+ const osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(volume,when+.012);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.02);
+}
+function musicStep(){
+ const t=audio.currentTime,n=notes[step%notes.length];
+ tone(n,.22,t,.032,'triangle');
+ if(step%2===0)tone(n/2,.34,t,.025,'sine');
+ if(step%4===0)tone(130.81,.18,t,.018,'sine');
+ // soft high sparkle every few beats
+ if(step%4===2)tone(n*2,.09,t,.009,'sine');
+ step++;
+}
+document.getElementById('music').addEventListener('click',async function(){
+ if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.72;master.connect(audio.destination)}
+ if(audio.state==='suspended')await audio.resume();
+ if(timer){clearInterval(timer);timer=null;master.gain.setTargetAtTime(0,audio.currentTime,.08);this.textContent='♫ Music: Off';return}
+ master.gain.setTargetAtTime(.72,audio.currentTime,.08);musicStep();timer=setInterval(musicStep,300);this.textContent='♫ Music: On';
+});
+</script>
+</body>
+</html>
